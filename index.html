@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Calcolatore Convenienza Buonuscita &amp; NASpI</title>
+  <meta name="description" content="Simulatore anonimo, 100% lato client, per valutare se una buonuscita (incentivo all'esodo) più la NASpI convengono rispetto a restare in azienda." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge-anon" role="note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z"/></svg>
+        <span><strong>100% Anonimo:</strong> nessun dato viene salvato o inviato a server esterni</span>
+      </div>
+      <h1>Calcolatore Convenienza <span class="accent">Buonuscita &amp; NASpI</span></h1>
+      <p class="subtitle">Confronta in pochi secondi quanto incasseresti restando in azienda rispetto ad accettare l'incentivo all'esodo e percepire la NASpI. Tutti i calcoli avvengono nel tuo browser.</p>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <!-- ============ FORM ============ -->
+    <section class="card form-card" aria-labelledby="form-title">
+      <div class="card-head">
+        <h2 id="form-title">I tuoi dati</h2>
+        <span class="step">1</span>
+      </div>
+
+      <form id="calcForm" novalidate autocomplete="off">
+        <div class="field">
+          <label for="stipendio">Stipendio mensile lordo</label>
+          <div class="input-wrap suffix">
+            <input type="number" id="stipendio" inputmode="decimal" min="0" step="10" placeholder="es. 2.200" required />
+            <span class="unit">€</span>
+          </div>
+          <small class="hint">Importo lordo della singola mensilità (da busta paga, voce "retribuzione lorda").</small>
+        </div>
+
+        <div class="field">
+          <span class="label" id="mensLabel">Numero di mensilità</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="mensLabel">
+            <input type="radio" name="mensilita" id="m13" value="13" checked />
+            <label for="m13">13 mensilità</label>
+            <input type="radio" name="mensilita" id="m14" value="14" />
+            <label for="m14">14 mensilità</label>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="eta">Età anagrafica</label>
+            <div class="input-wrap suffix">
+              <input type="number" id="eta" inputmode="numeric" min="16" max="70" step="1" placeholder="es. 48" required />
+              <span class="unit">anni</span>
+            </div>
+            <small class="hint">Dai 55 anni il décalage NASpI parte dall'8° mese.</small>
+          </div>
+          <div class="field">
+            <label for="anzianita">Anzianità aziendale</label>
+            <div class="input-wrap suffix">
+              <input type="number" id="anzianita" inputmode="decimal" min="0" max="50" step="0.5" placeholder="es. 10" required />
+              <span class="unit">anni</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="settimane">Settimane lavorate negli ultimi 4 anni</label>
+          <div class="input-wrap suffix">
+            <input type="number" id="settimane" inputmode="numeric" min="0" max="208" step="1" value="208" required />
+            <span class="unit">sett.</span>
+          </div>
+          <small class="hint">Valore suggerito: <button type="button" class="link-btn" id="suggestWeeks">208 settimane</button> se lavori da almeno 4 anni senza interruzioni.</small>
+        </div>
+
+        <div class="field">
+          <label for="buonuscita">Buonuscita / incentivo all'esodo lordo offerto <span class="optional">facoltativo</span></label>
+          <div class="input-wrap suffix">
+            <input type="number" id="buonuscita" inputmode="decimal" min="0" step="500" placeholder="Vuoto = nessuna proposta" />
+            <span class="unit">€</span>
+          </div>
+          <small class="hint">Importo lordo proposto dall'azienda, escluso il TFR. <strong>Senza proposta</strong> il calcolatore ti dice quanto dovresti chiedere come minimo.</small>
+        </div>
+
+        <fieldset class="group">
+          <legend>Pensione (Vecchiaia o Anticipata Ordinaria)</legend>
+          <div class="field">
+            <span class="label" id="sessoLabel">Sesso <small class="label-note">(requisito pensione anticipata ordinaria)</small></span>
+            <div class="segmented" role="radiogroup" aria-labelledby="sessoLabel">
+              <input type="radio" name="sesso" id="sU" value="U" checked />
+              <label for="sU">Uomo · 42a 10m</label>
+              <input type="radio" name="sesso" id="sD" value="D" />
+              <label for="sD">Donna · 41a 10m</label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label" id="contrLabel">Contributi maturati ad oggi</span>
+            <div class="grid-2">
+              <div class="input-wrap suffix">
+                <input type="number" id="contributi" aria-labelledby="contrLabel" inputmode="numeric" min="0" max="55" step="1" placeholder="es. 40" required />
+                <span class="unit">anni</span>
+              </div>
+              <div class="input-wrap suffix">
+                <input type="number" id="contributiMesi" aria-label="Mesi di contributi aggiuntivi" inputmode="numeric" min="0" max="11" step="1" value="0" />
+                <span class="unit">mesi</span>
+              </div>
+            </div>
+            <small class="hint">Totale contributi INPS versati finora (es. 40 anni e 10 mesi). Se scrivi <code>40,10</code> nel campo anni viene letto come 40 anni e 10 mesi.</small>
+          </div>
+          <div class="field">
+            <label for="etaPensione">Età pensione di vecchiaia</label>
+            <div class="input-wrap suffix">
+              <input type="number" id="etaPensione" inputmode="numeric" min="60" max="72" step="1" value="67" />
+              <span class="unit">anni</span>
+            </div>
+            <small class="hint">Ordinaria: 67 anni.</small>
+          </div>
+          <small class="hint">Confrontiamo in automatico <strong>Pensione di Vecchiaia</strong> (67 anni) e <strong>Pensione Anticipata Ordinaria</strong> (42 anni e 10 mesi uomini / 41 anni e 10 mesi donne, +3 mesi di finestra mobile), usando la prima che raggiungi.</small>
+          <div id="pensInfo" class="pens-info" hidden></div>
+        </fieldset>
+
+        <div class="field">
+          <span class="label" id="orizLabel">Orizzonte temporale di confronto</span>
+          <div class="segmented three" role="radiogroup" aria-labelledby="orizLabel">
+            <input type="radio" name="orizzonte" id="o12" value="12" />
+            <label for="o12">12 mesi</label>
+            <input type="radio" name="orizzonte" id="o18" value="18" />
+            <label for="o18">18 mesi</label>
+            <input type="radio" name="orizzonte" id="o24" value="24" checked />
+            <label for="o24">24 mesi</label>
+          </div>
+          <small class="hint">Per quanti mesi ipotizzi di restare senza un nuovo lavoro.</small>
+        </div>
+
+        <div id="formError" class="form-error" role="alert" hidden></div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Calcola convenienza</button>
+          <button type="button" class="btn ghost" id="resetBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>
+            Azzera tutti i dati
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ RISULTATI ============ -->
+    <section class="results" aria-live="polite" aria-labelledby="res-title">
+      <div id="emptyState" class="card empty">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 19h16v2H4v-2Zm1-2V9h3v8H5Zm5 0V4h3v13h-3Zm5 0v-6h3v6h-3Z"/></svg>
+        </div>
+        <h2 id="res-title">Il tuo confronto apparirà qui</h2>
+        <p>Compila i campi a sinistra: il risultato si aggiorna in tempo reale.</p>
+      </div>
+
+      <div id="resultsBox" hidden>
+        <!-- Verdetto -->
+        <div id="verdict" class="card verdict">
+          <div class="traffic" aria-hidden="true">
+            <span class="light red"></span><span class="light yellow"></span><span class="light green"></span>
+          </div>
+          <div class="verdict-text">
+            <span class="verdict-kicker">Verdetto</span>
+            <h2 id="verdictTitle">—</h2>
+            <p id="verdictDesc"></p>
+          </div>
+        </div>
+
+        <!-- Confronto -->
+        <div class="card">
+          <div class="card-head">
+            <h2>Confronto su <span id="hLabel">24</span> mesi</h2>
+            <span class="step">2</span>
+          </div>
+
+          <div class="compare">
+            <div class="compare-row">
+              <div class="compare-label">
+                <span class="dot stay"></span> Quanto incassi se <strong>resti in azienda</strong>
+              </div>
+              <div class="bar-track"><div class="bar stay" id="barStay"></div></div>
+              <div class="compare-value" id="valStay">—</div>
+            </div>
+            <div class="compare-row">
+              <div class="compare-label">
+                <span class="dot leave"></span> <span id="leaveLabel">Quanto incassi se <strong>accetti</strong> (buonuscita netta + NASpI netta)</span>
+              </div>
+              <div class="bar-track stacked">
+                <div class="bar leave" id="barBonus" title="Buonuscita netta"></div>
+                <div class="bar naspi" id="barNaspi" title="NASpI netta"></div>
+              </div>
+              <div class="compare-value" id="valLeave">—</div>
+            </div>
+            <div class="legend">
+              <span><i class="dot stay"></i>Stipendio netto</span>
+              <span><i class="dot leave"></i>Buonuscita netta</span>
+              <span><i class="dot naspi"></i>NASpI netta</span>
+            </div>
+          </div>
+
+          <div class="delta" id="deltaBox">
+            <span>Differenza</span>
+            <strong id="deltaVal">—</strong>
+          </div>
+        </div>
+
+        <!-- Soglia -->
+        <div class="card threshold">
+          <div>
+            <span class="kicker" id="sogliaKicker">Soglia minima consigliata (lorda)</span>
+            <div class="big" id="sogliaVal">—</div>
+            <p class="muted" id="sogliaDesc"></p>
+          </div>
+          <div class="gauge" id="gaugeBox">
+            <div class="gauge-track"><div class="gauge-fill" id="gaugeFill"></div><div class="gauge-mark"></div></div>
+            <div class="gauge-labels"><span>0%</span><span>Soglia</span><span>150%+</span></div>
+            <p class="gauge-caption" id="gaugeCaption"></p>
+          </div>
+        </div>
+
+        <!-- Dettagli -->
+        <div class="kpi-grid">
+          <div class="card kpi">
+            <h3>Se resti</h3>
+            <dl>
+              <div><dt>RAL</dt><dd id="kRal">—</dd></div>
+              <div><dt>Netto annuo stimato</dt><dd id="kNettoAnnuo">—</dd></div>
+              <div><dt>Netto medio mensile <small>(÷12)</small></dt><dd id="kNettoMese">—</dd></div>
+              <div><dt>Netto per mensilità <small id="kMensLbl">(÷13)</small></dt><dd id="kNettoMens">—</dd></div>
+              <div class="total"><dt>Totale nel periodo</dt><dd id="kStayTot">—</dd></div>
+            </dl>
+          </div>
+          <div class="card kpi">
+            <h3>Buonuscita</h3>
+            <dl>
+              <div><dt id="kBonusLordoLbl">Lorda offerta</dt><dd id="kBonusLordo">—</dd></div>
+              <div><dt>Aliquota tass. separata stimata</dt><dd id="kAliquota">—</dd></div>
+              <div><dt>Imposta stimata</dt><dd id="kBonusTax">—</dd></div>
+              <div><dt>Equivale a</dt><dd id="kBonusMens">—</dd></div>
+              <div class="total"><dt>Buonuscita netta</dt><dd id="kBonusNetto">—</dd></div>
+            </dl>
+          </div>
+          <div class="card kpi">
+            <h3>NASpI</h3>
+            <dl>
+              <div><dt>Imponibile medio INPS <small>(RAL ÷ 12, incl. 13ª<span id="kRetrQuatt"></span>)</small></dt><dd id="kRetrMedia">—</dd></div>
+              <div><dt>Importo iniziale lordo</dt><dd id="kNaspiBase">—</dd></div>
+              <div><dt>Durata spettante <small>(½ sett., max 24m)</small></dt><dd id="kNaspiDur">—</dd></div>
+              <div><dt>Décalage dal</dt><dd id="kDecalage">—</dd></div>
+              <div><dt>Lorda nel periodo</dt><dd id="kNaspiLordo">—</dd></div>
+              <div class="total"><dt>Netta nel periodo <small>(IRPEF ~23%)</small></dt><dd id="kNaspiNetto">—</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Grafico mensile -->
+        <div class="card">
+          <div class="card-head">
+            <h2>Andamento mese per mese (netto)</h2>
+            <span class="step">3</span>
+          </div>
+          <p class="muted small">Ogni colonna mostra la NASpI netta del mese; la linea tratteggiata è lo stipendio netto medio mensile che perderesti.</p>
+          <div class="chart" id="monthChart" role="img" aria-label="Grafico NASpI mensile netta"></div>
+          <div class="note-list">
+            <p id="naspiWarning" class="warn" hidden></p>
+          </div>
+        </div>
+
+        <div class="card info">
+          <h3>Da sapere prima di firmare</h3>
+          <ul>
+            <li>La <strong>NASpI spetta solo per perdita involontaria</strong> del lavoro: licenziamento oppure risoluzione consensuale nell'ambito della procedura di conciliazione (art. 7 L. 604/1966) o di accordi sindacali. Con le dimissioni volontarie, di norma, la NASpI non spetta.</li>
+            <li>Il <strong>TFR</strong> non è incluso nel confronto: ti spetta in ogni caso. Restando, però, continueresti ad accantonarlo (circa 1/13,5 della RAL l'anno).</li>
+            <li>Durante la NASpI sono accreditati <strong>contributi figurativi</strong> utili alla pensione; l'incentivo all'esodo invece non è soggetto a contributi INPS.</li>
+            <li>La tassazione separata è calcolata in via provvisoria dal datore di lavoro e poi riliquidata dall'Agenzia delle Entrate: l'importo netto definitivo può variare.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PROSPETTIVA DATORE DI LAVORO ============ -->
+  <section id="employerSection" class="employer" aria-labelledby="emp-title" hidden>
+    <div class="container">
+      <div class="employer-divider" aria-hidden="true"><span>Cambio prospettiva</span></div>
+      <div class="employer-head">
+        <span class="emp-kicker">Lato azienda</span>
+        <h2 id="emp-title">Quanto costi al datore di lavoro: restare fino alla pensione vs incentivo all'esodo</h2>
+        <p id="empIntro">Confronto calcolato sulla buonuscita indicata.</p>
+      </div>
+
+      <div class="emp-grid">
+        <article class="emp-card opt1">
+          <header>
+            <span class="opt-tag">Opzione 1</span>
+            <h3>Resti in azienda fino alla pensione</h3>
+            <p class="emp-sub" id="empYears">—</p>
+          </header>
+          <dl>
+            <div><dt>Retribuzioni ordinarie <small id="e1MesiLbl"></small></dt><dd id="e1Stip">—</dd></div>
+            <div><dt>Tredicesime <small id="e1TredLbl"></small></dt><dd id="e1Tred">—</dd></div>
+            <div id="e1QuattRow"><dt>Quattordicesime <small id="e1QuattLbl"></small></dt><dd id="e1Quatt">—</dd></div>
+            <div><dt>Contributi INPS/INAIL a carico azienda <small>(~30%)</small></dt><dd id="e1Contr">—</dd></div>
+            <div><dt>Incremento TFR fino alla pensione</dt><dd id="e1TfrInc">—</dd></div>
+            <div class="tfr-highlight">
+              <dt><strong>+ TFR già maturato da liquidare</strong> <small>(non quantificato: può essere in fondo pensione o già anticipato, ma resta comunque dovuto al lavoratore)</small></dt>
+              <dd><span class="tfr-pill">Da liquidare a parte</span></dd>
+            </div>
+            <div class="total"><dt>Spesa futura totale azienda <small>(escluso TFR pregresso)</small></dt><dd id="e1Tot">—</dd></div>
+          </dl>
+        </article>
+
+        <article class="emp-card opt2">
+          <header>
+            <span class="opt-tag">Opzione 2</span>
+            <h3>Incentivo all'esodo e cessazione</h3>
+            <p class="emp-sub">Esborso concentrato al momento dell'uscita</p>
+          </header>
+          <dl>
+            <div><dt>Incentivo all'esodo lordo <small id="e2BonusLbl"></small></dt><dd id="e2Bonus">—</dd></div>
+            <div class="sub"><dt>↳ di cui ritenute IRPEF (tass. separata <span id="e2AliqB"></span>)</dt><dd id="e2BonusTax">—</dd></div>
+            <div class="sub"><dt>↳ netto al lavoratore</dt><dd id="e2BonusNet">—</dd></div>
+            <div><dt>Contributi INPS sull'incentivo</dt><dd>0 €</dd></div>
+            <div><dt>Ticket di licenziamento NASpI <small id="e2TicketLbl"></small></dt><dd id="e2Ticket">—</dd></div>
+            <div class="tfr-highlight">
+              <dt><strong>+ TFR maturato da ricevere</strong> <small>(tassazione separata a parte · non quantificato perché può aver subito anticipi o destinazione a fondo pensione)</small></dt>
+              <dd><span class="tfr-pill">Spetta comunque</span></dd>
+            </div>
+            <div class="total"><dt>Esborso per l'esodo <small>(escluso TFR pregresso)</small></dt><dd id="e2Tot">—</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <div class="emp-bars">
+        <div class="emp-bar-row">
+          <span>Opzione 1 · Resta</span>
+          <div class="emp-track"><div class="emp-bar b1" id="eBar1"></div></div>
+          <strong id="eBarVal1">—</strong>
+        </div>
+        <div class="emp-bar-row">
+          <span>Opzione 2 · Esodo</span>
+          <div class="emp-track"><div class="emp-bar b2" id="eBar2"></div></div>
+          <strong id="eBarVal2">—</strong>
+        </div>
+      </div>
+
+      <div class="saving" id="savingBox">
+        <div>
+          <span class="emp-kicker">Risparmio per il datore di lavoro se accetti l'esodo</span>
+          <div class="saving-val" id="savingVal">—</div>
+          <p id="savingDesc"></p>
+        </div>
+        <div class="nego">
+          <span class="emp-kicker">Margine di trattativa (incentivo lordo)</span>
+          <div class="nego-range">
+            <div><small>Tuo minimo</small><strong id="negoMin">—</strong></div>
+            <span class="arrow">→</span>
+            <div><small>Massimo conveniente per l'azienda</small><strong id="negoMax">—</strong></div>
+          </div>
+          <p id="negoDesc"></p>
+        </div>
+      </div>
+
+      <p class="emp-note">
+        Stime a retribuzione costante (senza rinnovi contrattuali, scatti, rivalutazione del TFR o attualizzazione finanziaria).
+        Il costo dell'Opzione 1 è il puro costo del lavoro: non considera il valore della prestazione lavorativa resa all'azienda.
+        Il ticket di licenziamento (41% del massimale NASpI per ogni anno di anzianità, fino a 3 anni) è dovuto in caso di licenziamento o risoluzione consensuale in sede di conciliazione.
+      </p>
+    </div>
+  </section>
+
+  <footer class="container">
+    <div class="disclaimer" role="contentinfo">
+      <h2>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21h22L12 2 1 21Zm12-3h-2v-2h2v2Zm0-4h-2v-4h2v4Z"/></svg>
+        Disclaimer legale
+      </h2>
+      <p>
+        Questo strumento fornisce esclusivamente una <strong>stima simulativa e indicativa</strong>, basata su parametri semplificati
+        (soglie NASpI di riferimento circa 1.456 € e tetto circa 1.584 € lordi mensili, aliquote IRPEF medie, contributi INPS standard al 9,19%,
+        addizionali regionali/comunali medie). I risultati <strong>non hanno valore legale, fiscale o contrattuale</strong> e
+        <strong>non sostituiscono in alcun modo il parere di un consulente del lavoro, di un commercialista, di un patronato o di un sindacato</strong>,
+        ai quali è indispensabile rivolgersi prima di accettare o firmare qualsiasi accordo di risoluzione del rapporto di lavoro.
+        L'importo effettivo di NASpI, imposte e trattenute dipende dalla tua situazione contributiva e fiscale personale e dalle norme in vigore.
+      </p>
+      <p class="privacy">
+        🔒 Nessun cookie, nessun tracciamento, nessun salvataggio: chiudendo o ricaricando la pagina tutti i dati vengono cancellati.
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
