@@ -233,6 +233,12 @@ svg { fill: currentColor; }
   flex: none; display: flex; flex-direction: column; gap: 8px;
   background: #1a2235; padding: 10px; border-radius: 16px;
 }
+.verdict-coins {
+  display: none; flex: none; width: 78px; height: 78px;
+}
+.verdict-coins svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 4px 10px rgba(212, 137, 6, .22)); }
+.verdict.is-blue .traffic { display: none; }
+.verdict.is-blue .verdict-coins { display: block; }
 .light { width: 26px; height: 26px; border-radius: 50%; background: #3a4357; opacity: .45; transition: all .25s; }
 .verdict-kicker { text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; font-weight: 700; color: var(--muted); }
 .verdict h2 { font-size: clamp(1.3rem, 3vw, 1.75rem); margin-top: 2px; }
