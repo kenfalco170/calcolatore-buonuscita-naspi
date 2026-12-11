@@ -2,21 +2,36 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex" />
   <title>Calcolatore Convenienza Buonuscita &amp; NASpI</title>
   <meta name="description" content="Simulatore anonimo, 100% lato client, per valutare se una buonuscita (incentivo all'esodo) più la NASpI convengono rispetto a restare in azienda." />
+  <meta name="theme-color" content="#0c1a35" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Buonuscita" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="hero">
     <div class="container">
-      <div class="badge-anon" role="note">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z"/></svg>
-        <span><strong>100% Anonimo:</strong> nessun dato viene salvato o inviato a server esterni</span>
+      <div class="hero-top">
+        <div class="badge-anon" role="note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z"/></svg>
+          <span><strong>100% Anonimo:</strong> nessun dato viene salvato o inviato a server esterni</span>
+        </div>
+        <button type="button" class="install-btn" id="installBtn" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 1.4-1.42L11 13.59V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
+          <span id="installBtnLabel">Installa App</span>
+        </button>
       </div>
       <h1>Calcolatore Convenienza <span class="accent">Buonuscita &amp; NASpI</span></h1>
-      <p class="subtitle">Confronta in pochi secondi quanto incasseresti restando in azienda rispetto ad accettare l'incentivo all'esodo e percepire la NASpI. Tutti i calcoli avvengono nel tuo browser.</p>
+      <p class="subtitle">Confronta in pochi secondi quanto incasseresti restando in azienda rispetto ad accettare l'incentivo all'esodo e percepire la NASpI. Tutti i calcoli avvengono nel tuo browser, anche offline.</p>
     </div>
   </header>
 
@@ -29,26 +44,27 @@
       </div>
 
       <form id="calcForm" novalidate autocomplete="off">
-        <div class="field">
-          <label for="stipendio">Stipendio mensile lordo</label>
-          <div class="input-wrap suffix">
-            <input type="number" id="stipendio" inputmode="decimal" min="0" step="10" placeholder="es. 2.200" required />
-            <span class="unit">€</span>
+        <div class="form-grid">
+          <div class="field">
+            <label for="stipendio">Stipendio mensile lordo</label>
+            <div class="input-wrap suffix">
+              <input type="number" id="stipendio" inputmode="decimal" min="0" step="10" placeholder="es. 2.200" required />
+              <span class="unit">€</span>
+            </div>
+            <small class="hint">Importo lordo della singola mensilità (voce "retribuzione lorda").</small>
           </div>
-          <small class="hint">Importo lordo della singola mensilità (da busta paga, voce "retribuzione lorda").</small>
-        </div>
 
-        <div class="field">
-          <span class="label" id="mensLabel">Numero di mensilità</span>
-          <div class="segmented" role="radiogroup" aria-labelledby="mensLabel">
-            <input type="radio" name="mensilita" id="m13" value="13" checked />
-            <label for="m13">13 mensilità</label>
-            <input type="radio" name="mensilita" id="m14" value="14" />
-            <label for="m14">14 mensilità</label>
+          <div class="field">
+            <span class="label" id="mensLabel">Numero di mensilità</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="mensLabel">
+              <input type="radio" name="mensilita" id="m13" value="13" checked />
+              <label for="m13">13 mensilità</label>
+              <input type="radio" name="mensilita" id="m14" value="14" />
+              <label for="m14">14 mensilità</label>
+            </div>
+            <small class="hint">Scegli se il tuo CCNL prevede tredicesima o anche quattordicesima.</small>
           </div>
-        </div>
 
-        <div class="grid-2">
           <div class="field">
             <label for="eta">Età anagrafica</label>
             <div class="input-wrap suffix">
@@ -57,92 +73,98 @@
             </div>
             <small class="hint">Dai 55 anni il décalage NASpI parte dall'8° mese.</small>
           </div>
+
           <div class="field">
             <label for="anzianita">Anzianità aziendale</label>
             <div class="input-wrap suffix">
               <input type="number" id="anzianita" inputmode="decimal" min="0" max="50" step="0.5" placeholder="es. 10" required />
               <span class="unit">anni</span>
             </div>
+            <small class="hint">Anni di servizio presso l'azienda attuale.</small>
           </div>
-        </div>
 
-        <div class="field">
-          <label for="settimane">Settimane lavorate negli ultimi 4 anni</label>
-          <div class="input-wrap suffix">
-            <input type="number" id="settimane" inputmode="numeric" min="0" max="208" step="1" value="208" required />
-            <span class="unit">sett.</span>
+          <div class="field">
+            <label for="settimane">Settimane lavorate negli ultimi 4 anni</label>
+            <div class="input-wrap suffix">
+              <input type="number" id="settimane" inputmode="numeric" min="0" max="208" step="1" value="208" required />
+              <span class="unit">sett.</span>
+            </div>
+            <small class="hint">Suggerito: <button type="button" class="link-btn" id="suggestWeeks">208 settimane</button> se lavori da almeno 4 anni.</small>
           </div>
-          <small class="hint">Valore suggerito: <button type="button" class="link-btn" id="suggestWeeks">208 settimane</button> se lavori da almeno 4 anni senza interruzioni.</small>
-        </div>
 
-        <div class="field">
-          <label for="buonuscita">Buonuscita / incentivo all'esodo lordo offerto <span class="optional">facoltativo</span></label>
-          <div class="input-wrap suffix">
-            <input type="number" id="buonuscita" inputmode="decimal" min="0" step="500" placeholder="Vuoto = nessuna proposta" />
-            <span class="unit">€</span>
+          <div class="field">
+            <label for="buonuscita">Buonuscita / incentivo lordo offerto <span class="optional">facoltativo</span></label>
+            <div class="input-wrap suffix">
+              <input type="number" id="buonuscita" inputmode="decimal" min="0" step="500" placeholder="Vuoto = nessuna proposta" />
+              <span class="unit">€</span>
+            </div>
+            <small class="hint">Escluso TFR. <strong>Senza proposta</strong> calcoliamo il minimo da chiedere.</small>
           </div>
-          <small class="hint">Importo lordo proposto dall'azienda, escluso il TFR. <strong>Senza proposta</strong> il calcolatore ti dice quanto dovresti chiedere come minimo.</small>
         </div>
 
         <fieldset class="group">
           <legend>Pensione (Vecchiaia o Anticipata Ordinaria)</legend>
-          <div class="field">
-            <span class="label" id="sessoLabel">Sesso <small class="label-note">(requisito pensione anticipata ordinaria)</small></span>
-            <div class="segmented" role="radiogroup" aria-labelledby="sessoLabel">
-              <input type="radio" name="sesso" id="sU" value="U" checked />
-              <label for="sU">Uomo · 42a 10m</label>
-              <input type="radio" name="sesso" id="sD" value="D" />
-              <label for="sD">Donna · 41a 10m</label>
+          <div class="pension-grid">
+            <div class="field">
+              <span class="label" id="sessoLabel">Sesso <small class="label-note">(requisito anticipata)</small></span>
+              <div class="segmented" role="radiogroup" aria-labelledby="sessoLabel">
+                <input type="radio" name="sesso" id="sU" value="U" checked />
+                <label for="sU">Uomo · 42a 10m</label>
+                <input type="radio" name="sesso" id="sD" value="D" />
+                <label for="sD">Donna · 41a 10m</label>
+              </div>
             </div>
-          </div>
-          <div class="field">
-            <span class="label" id="contrLabel">Contributi maturati ad oggi</span>
-            <div class="grid-2">
+            <div class="field">
+              <span class="label" id="contrLabel">Contributi maturati ad oggi</span>
+              <div class="grid-2">
+                <div class="input-wrap suffix">
+                  <input type="number" id="contributi" aria-labelledby="contrLabel" inputmode="numeric" min="0" max="55" step="1" placeholder="es. 40" required />
+                  <span class="unit">anni</span>
+                </div>
+                <div class="input-wrap suffix">
+                  <input type="number" id="contributiMesi" aria-label="Mesi di contributi aggiuntivi" inputmode="numeric" min="0" max="11" step="1" value="0" />
+                  <span class="unit">mesi</span>
+                </div>
+              </div>
+              <small class="hint">Totale contributi INPS versati (es. 40 anni e 10 mesi; accetta anche <code>40,10</code>).</small>
+            </div>
+            <div class="field">
+              <label for="etaPensione">Età pensione di vecchiaia</label>
               <div class="input-wrap suffix">
-                <input type="number" id="contributi" aria-labelledby="contrLabel" inputmode="numeric" min="0" max="55" step="1" placeholder="es. 40" required />
+                <input type="number" id="etaPensione" inputmode="numeric" min="60" max="72" step="1" value="67" />
                 <span class="unit">anni</span>
               </div>
-              <div class="input-wrap suffix">
-                <input type="number" id="contributiMesi" aria-label="Mesi di contributi aggiuntivi" inputmode="numeric" min="0" max="11" step="1" value="0" />
-                <span class="unit">mesi</span>
-              </div>
+              <small class="hint">Ordinaria: 67 anni.</small>
             </div>
-            <small class="hint">Totale contributi INPS versati finora (es. 40 anni e 10 mesi). Se scrivi <code>40,10</code> nel campo anni viene letto come 40 anni e 10 mesi.</small>
-          </div>
-          <div class="field">
-            <label for="etaPensione">Età pensione di vecchiaia</label>
-            <div class="input-wrap suffix">
-              <input type="number" id="etaPensione" inputmode="numeric" min="60" max="72" step="1" value="67" />
-              <span class="unit">anni</span>
-            </div>
-            <small class="hint">Ordinaria: 67 anni.</small>
           </div>
           <small class="hint">Confrontiamo in automatico <strong>Pensione di Vecchiaia</strong> (67 anni) e <strong>Pensione Anticipata Ordinaria</strong> (42 anni e 10 mesi uomini / 41 anni e 10 mesi donne, +3 mesi di finestra mobile), usando la prima che raggiungi.</small>
           <div id="pensInfo" class="pens-info" hidden></div>
         </fieldset>
 
-        <div class="field">
-          <span class="label" id="orizLabel">Orizzonte temporale di confronto</span>
-          <div class="segmented three" role="radiogroup" aria-labelledby="orizLabel">
-            <input type="radio" name="orizzonte" id="o12" value="12" />
-            <label for="o12">12 mesi</label>
-            <input type="radio" name="orizzonte" id="o18" value="18" />
-            <label for="o18">18 mesi</label>
-            <input type="radio" name="orizzonte" id="o24" value="24" checked />
-            <label for="o24">24 mesi</label>
+        <div class="form-footer">
+          <div class="field">
+            <span class="label" id="orizLabel">Orizzonte temporale di confronto</span>
+            <div class="segmented three" role="radiogroup" aria-labelledby="orizLabel">
+              <input type="radio" name="orizzonte" id="o12" value="12" />
+              <label for="o12">12 mesi</label>
+              <input type="radio" name="orizzonte" id="o18" value="18" />
+              <label for="o18">18 mesi</label>
+              <input type="radio" name="orizzonte" id="o24" value="24" checked />
+              <label for="o24">24 mesi</label>
+            </div>
+            <small class="hint">Per quanti mesi ipotizzi di restare senza un nuovo lavoro.</small>
           </div>
-          <small class="hint">Per quanti mesi ipotizzi di restare senza un nuovo lavoro.</small>
+
+          <div class="actions">
+            <button type="submit" class="btn primary">Calcola convenienza</button>
+            <button type="button" class="btn ghost" id="resetBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>
+              Azzera tutti i dati
+            </button>
+          </div>
         </div>
 
         <div id="formError" class="form-error" role="alert" hidden></div>
-
-        <div class="actions">
-          <button type="submit" class="btn primary">Calcola convenienza</button>
-          <button type="button" class="btn ghost" id="resetBtn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>
-            Azzera tutti i dati
-          </button>
-        </div>
       </form>
     </section>
 
@@ -153,7 +175,7 @@
           <svg viewBox="0 0 24 24"><path d="M4 19h16v2H4v-2Zm1-2V9h3v8H5Zm5 0V4h3v13h-3Zm5 0v-6h3v6h-3Z"/></svg>
         </div>
         <h2 id="res-title">Il tuo confronto apparirà qui</h2>
-        <p>Compila i campi a sinistra: il risultato si aggiorna in tempo reale.</p>
+        <p>Compila i campi qui sopra: il risultato si aggiorna in tempo reale.</p>
       </div>
 
       <div id="resultsBox" hidden>
@@ -391,6 +413,23 @@
       </p>
     </div>
   </footer>
+
+  <!-- Modale istruzioni installazione iOS (Safari) -->
+  <div id="iosInstallModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="iosModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="iosModalTitle">Installa su iPhone / iPad</h2>
+        <button type="button" class="modal-close" id="iosModalClose" aria-label="Chiudi">&times;</button>
+      </div>
+      <p>Su iOS puoi aggiungere il calcolatore come app sulla schermata Home in 2 passaggi:</p>
+      <ol>
+        <li>Tocca il pulsante <strong>Condividi</strong> (il quadrato con la freccia verso l'alto) nella barra di Safari.</li>
+        <li>Scorri verso il basso e tocca <strong>Aggiungi alla schermata Home</strong>, poi <strong>Aggiungi</strong>.</li>
+      </ol>
+      <p class="muted small">Una volta aggiunta, l'app si apre a schermo intero e funziona anche senza connessione.</p>
+      <button type="button" class="btn primary modal-ok" id="iosModalOk">Ho capito</button>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
