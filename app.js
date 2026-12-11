@@ -516,7 +516,7 @@
     submittedOnce = true;
     update(true);
     const d = readInputs();
-    if (validate(d).ok && window.matchMedia("(max-width: 960px)").matches) {
+    if (validate(d).ok) {
       $("resultsBox").scrollIntoView({ behavior: "smooth", block: "start" });
     }
   });
@@ -561,6 +561,68 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
     fields.stipendio.focus({ preventScroll: true });
   });
+
+  /* ------------------------------- PWA ------------------------------------ */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  const installBtn = $("installBtn");
+  const installBtnLabel = $("installBtnLabel");
+  const iosModal = $("iosInstallModal");
+  let deferredPrompt = null;
+
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  if (installBtn && !isStandalone) {
+    // PC (Chrome/Edge) e Android
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtnLabel.textContent = "Installa App";
+      installBtn.hidden = false;
+    });
+
+    // iOS Safari (non emette beforeinstallprompt)
+    if (isIOS) {
+      installBtnLabel.textContent = "Installa su iOS";
+      installBtn.hidden = false;
+    }
+
+    installBtn.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        try {
+          const choice = await deferredPrompt.userChoice;
+          if (choice.outcome === "accepted") installBtn.hidden = true;
+        } catch {}
+        deferredPrompt = null;
+      } else if (isIOS && iosModal) {
+        iosModal.hidden = false;
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      installBtn.hidden = true;
+      deferredPrompt = null;
+    });
+  }
+
+  if (iosModal) {
+    const closeIosModal = () => { iosModal.hidden = true; };
+    $("iosModalClose")?.addEventListener("click", closeIosModal);
+    $("iosModalOk")?.addEventListener("click", closeIosModal);
+    iosModal.addEventListener("click", (e) => {
+      if (e.target === iosModal) closeIosModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !iosModal.hidden) closeIosModal();
+    });
+  }
 
   // Espone le funzioni di calcolo per eventuali verifiche da console (nessun dato persistito)
   window.BuonuscitaCalc = { calcola, nettoAnnuo, naspi, aliquotaSeparata, calcolaPensione, costiAzienda, P };
