@@ -720,8 +720,16 @@
   }
 
   /* ------------------------- OPZIONI & CHANGELOG -------------------------- */
-  const APP_VERSION = "0.8.0 Beta";
+  const APP_VERSION = "0.8.1 Beta";
   const APP_CHANGELOG = [
+    {
+      version: "v0.8.1 Beta",
+      date: "12/12/2026",
+      changes: [
+        "Integrato il tag di monitoraggio Google (GTM-NJCC78FT) nell'intestazione HTML della pagina.",
+        "Aggiornata la cache del Service Worker per distribuire immediatamente l'aggiornamento."
+      ]
+    },
     {
       version: "v0.8.0 Beta",
       date: "12/12/2026",

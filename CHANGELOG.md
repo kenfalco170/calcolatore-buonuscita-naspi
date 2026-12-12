@@ -2,6 +2,12 @@
 
 Tutte le modifiche rilevanti dell'applicazione sono documentate in questo file.
 
+## [v0.8.1 Beta] — 12/12/2026
+
+### Aggiunto
+- **Tag di monitoraggio Google (`GTM-NJCC78FT`)**: integrato lo snippet Google subito dopo l'apertura del tag `<head>` in `index.html`.
+- **Cache Service Worker**: aggiornato `CACHE_NAME` a `buonuscita-pwa-v6`.
+
 ## [v0.8.0 Beta] — 12/12/2026
 
 ### Aggiunto
