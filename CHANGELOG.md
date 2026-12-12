@@ -2,6 +2,16 @@
 
 Tutte le modifiche rilevanti dell'applicazione sono documentate in questo file.
 
+## [v0.8.0 Beta] — 12/12/2026
+
+### Aggiunto
+- **Etichettatura versione `0.8.0 Beta` e nota simulativa**: aggiunta la nota informativa sul carattere puramente simulativo e indicativo dei calcoli sia nel footer (visibile in entrambe le viste) sia all'interno del pannello **Opzioni**.
+- **Pulsante "Opzioni" nell'header e pannello modale con sezione "Changelog"**: aggiunto il pulsante cliccabile **Opzioni** con icona ingranaggio nell'header di entrambe le viste (Vista Lavoratore e Vista Azienda), che apre una finestra modale coerente con il design dell'app contenente la nota Beta e la cronologia ordinata degli aggiornamenti (**Changelog**).
+
+### Modificato
+- **Ingrandimento del pulsante "CAMBIO PROSPETTIVA"**: aumentati padding, dimensione del testo e ombra morbida viola/rosa del pulsante centrale **CAMBIO PROSPETTIVA** (sia in Vista Lavoratore sia in Vista Azienda) per migliorarne visibilità e usabilità su desktop e smartphone.
+- **Cache Service Worker**: aggiornato `CACHE_NAME` a `buonuscita-pwa-v5`.
+
 ## [1.2.0] — 12/12/2026
 
 ### Modificato

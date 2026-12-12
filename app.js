@@ -719,6 +719,76 @@
     });
   }
 
+  /* ------------------------- OPZIONI & CHANGELOG -------------------------- */
+  const APP_VERSION = "0.8.0 Beta";
+  const APP_CHANGELOG = [
+    {
+      version: "v0.8.0 Beta",
+      date: "12/12/2026",
+      changes: [
+        "Impostata la versione corrente a 0.8.0 Beta con nota informativa sul carattere puramente simulativo e indicativo dei calcoli sia nel footer (visibile in entrambe le viste) sia nel pannello Opzioni.",
+        "Aggiunto il pulsante \"Opzioni\" nell'header di entrambe le viste (Lato Lavoratore e Lato Azienda) con finestra modale dedicata contenente la sezione Changelog ordinata per versione.",
+        "Ingrandito il pulsante centrale viola/rosa \"CAMBIO PROSPETTIVA\" con padding, testo e ombra più evidenti e leggibili anche su smartphone."
+      ]
+    },
+    {
+      version: "1.2.0",
+      date: "12/12/2026",
+      changes: [
+        "Rimosso il riquadro aggiuntivo con freccia verso il basso e trasformato il badge centrale viola/rosa \"CAMBIO PROSPETTIVA\" in un pulsante interattivo.",
+        "Separata l'applicazione in due viste dedicate (Lato Lavoratore e Lato Azienda) con scroll automatico in cima e pulsante di ritorno \"← Torna al calcolo lavoratore\".",
+        "Fix definitivo per l'occultamento del pulsante \"Installa App\" ad installazione avvenuta (modalità standalone/minimal-ui/fullscreen, evento appinstalled e flag locale)."
+      ]
+    },
+    {
+      version: "1.1.0",
+      date: "12/12/2026",
+      changes: [
+        "Introdotto il rilevamento della modalità PWA installata per nascondere automaticamente il pulsante \"Installa App\".",
+        "Aggiunto il file CHANGELOG.md e aggiornata la cache del Service Worker."
+      ]
+    }
+  ];
+
+  const optionsModal = $("optionsModal");
+  const changelogList = $("changelogList");
+
+  function renderChangelog() {
+    if (!changelogList) return;
+    changelogList.innerHTML = APP_CHANGELOG.map((entry) => {
+      const items = entry.changes.map((c) => `<li>${c}</li>`).join("");
+      return `<article class="changelog-entry">` +
+        `<div class="changelog-entry-head">` +
+          `<span class="changelog-version">${entry.version}</span>` +
+          `<span class="changelog-date">${entry.date}</span>` +
+        `</div>` +
+        `<ul>${items}</ul>` +
+      `</article>`;
+    }).join("");
+  }
+
+  if (optionsModal) {
+    renderChangelog();
+    const openOptionsModal = () => {
+      optionsModal.hidden = false;
+      $("optionsModalClose")?.focus({ preventScroll: true });
+    };
+    const closeOptionsModal = () => {
+      optionsModal.hidden = true;
+    };
+
+    $("optionsBtnWorker")?.addEventListener("click", openOptionsModal);
+    $("optionsBtnEmployer")?.addEventListener("click", openOptionsModal);
+    $("optionsModalClose")?.addEventListener("click", closeOptionsModal);
+    $("optionsModalOk")?.addEventListener("click", closeOptionsModal);
+    optionsModal.addEventListener("click", (e) => {
+      if (e.target === optionsModal) closeOptionsModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !optionsModal.hidden) closeOptionsModal();
+    });
+  }
+
   // Espone le funzioni di calcolo per eventuali verifiche da console (nessun dato persistito)
-  window.BuonuscitaCalc = { calcola, nettoAnnuo, naspi, aliquotaSeparata, calcolaPensione, costiAzienda, P };
+  window.BuonuscitaCalc = { calcola, nettoAnnuo, naspi, aliquotaSeparata, calcolaPensione, costiAzienda, P, APP_VERSION, APP_CHANGELOG };
 })();

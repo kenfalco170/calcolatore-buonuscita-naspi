@@ -26,10 +26,16 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z"/></svg>
           <span><strong>100% Anonimo:</strong> nessun dato viene salvato o inviato a server esterni</span>
         </div>
-        <button type="button" class="install-btn" id="installBtn" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 1.4-1.42L11 13.59V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
-          <span id="installBtnLabel">Installa App</span>
-        </button>
+        <div class="hero-actions">
+          <button type="button" class="install-btn" id="installBtn" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 1.4-1.42L11 13.59V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
+            <span id="installBtnLabel">Installa App</span>
+          </button>
+          <button type="button" class="header-btn" id="optionsBtnWorker" aria-haspopup="dialog" aria-controls="optionsModal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94a7.43 7.43 0 0 0 .05-.94 7.43 7.43 0 0 0-.05-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.28 7.28 0 0 0-1.63-.94l-.36-2.54a.49.49 0 0 0-.49-.42h-3.84a.49.49 0 0 0-.49.42l-.36 2.54c-.58.23-1.12.54-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.43 7.43 0 0 0-.05.94c0 .32.02.63.05.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96c.5.4 1.05.72 1.63.94l.36 2.54c.04.24.25.42.49.42h3.84c.24 0 .45-.18.49-.42l.36-2.54c.58-.23 1.12-.54 1.63-.94l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2Z"/></svg>
+            <span>Opzioni</span>
+          </button>
+        </div>
       </div>
       <h1>Calcolatore Convenienza <span class="accent">Buonuscita &amp; NASpI</span></h1>
       <p class="subtitle">Confronta in pochi secondi quanto incasseresti restando in azienda rispetto ad accettare l'incentivo all'esodo e percepire la NASpI. Tutti i calcoli avvengono nel tuo browser, anche offline.</p>
@@ -377,6 +383,10 @@
     <div class="container">
       <div class="emp-topbar">
         <button type="button" class="emp-back-btn" id="backToWorkerBtn">← Torna al calcolo lavoratore</button>
+        <button type="button" class="emp-back-btn emp-options-btn" id="optionsBtnEmployer" aria-haspopup="dialog" aria-controls="optionsModal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94a7.43 7.43 0 0 0 .05-.94 7.43 7.43 0 0 0-.05-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.28 7.28 0 0 0-1.63-.94l-.36-2.54a.49.49 0 0 0-.49-.42h-3.84a.49.49 0 0 0-.49.42l-.36 2.54c-.58.23-1.12.54-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.43 7.43 0 0 0-.05.94c0 .32.02.63.05.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96c.5.4 1.05.72 1.63.94l.36 2.54c.04.24.25.42.49.42h3.84c.24 0 .45-.18.49-.42l.36-2.54c.58-.23 1.12-.54 1.63-.94l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2Z"/></svg>
+          <span>Opzioni</span>
+        </button>
       </div>
       <div class="employer-divider">
         <button type="button" class="perspective-pill" id="empPillBackBtn" title="Torna al calcolo lavoratore">Cambio prospettiva</button>
@@ -487,6 +497,36 @@
     </div>
   </footer>
   </div><!-- /#employerView -->
+
+  <div class="container app-beta-footer" role="contentinfo">
+    <p class="beta-note">
+      <strong>Versione 0.8.0 Beta</strong> — I calcoli e le stime hanno scopo puramente simulativo e indicativo; non sostituiscono una consulenza fiscale, previdenziale o del lavoro.
+    </p>
+  </div>
+
+  <!-- Modale Opzioni & Changelog -->
+  <div id="optionsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="optionsModalTitle" hidden>
+    <div class="modal-card options-modal-card">
+      <div class="modal-head">
+        <div class="options-title-wrap">
+          <h2 id="optionsModalTitle">Opzioni</h2>
+          <span class="version-pill" id="appVersionBadge">v0.8.0 Beta</span>
+        </div>
+        <button type="button" class="modal-close" id="optionsModalClose" aria-label="Chiudi">&times;</button>
+      </div>
+      <div class="options-modal-body">
+        <div class="options-beta-box" role="note">
+          <strong>Versione 0.8.0 Beta</strong> — I calcoli e le stime hanno scopo puramente simulativo e indicativo; non sostituiscono una consulenza fiscale, previdenziale o del lavoro.
+        </div>
+
+        <section class="changelog-section" aria-labelledby="changelogTitle">
+          <h3 id="changelogTitle">Changelog</h3>
+          <div id="changelogList" class="changelog-list"></div>
+        </section>
+      </div>
+      <button type="button" class="btn primary modal-ok" id="optionsModalOk">Chiudi</button>
+    </div>
+  </div>
 
   <!-- Modale istruzioni installazione iOS (Safari) -->
   <div id="iosInstallModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="iosModalTitle" hidden>
