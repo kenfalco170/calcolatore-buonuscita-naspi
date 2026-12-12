@@ -555,36 +555,49 @@
     submittedOnce = false;
     showErrors({ ok: true, errs: [], bad: new Set() });
     $("resultsBox").hidden = true;
-    $("employerSection").hidden = true;
+    $("employerView").hidden = true;
+    $("workerView").hidden = false;
     $("emptyState").hidden = false;
     $("monthChart").innerHTML = "";
     window.scrollTo({ top: 0, behavior: "smooth" });
     fields.stipendio.focus({ preventScroll: true });
   });
 
-  const perspectiveBtn = $("perspectiveBtn");
-  if (perspectiveBtn) {
-    perspectiveBtn.addEventListener("click", () => {
-      submittedOnce = true;
-      update(true);
-      const d = readInputs();
-      const res = validate(d);
-      if (res.ok) {
-        const emp = $("employerSection");
-        if (emp) {
-          emp.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+  const workerView = $("workerView");
+  const employerView = $("employerView");
+  const toEmployerBtn = $("toEmployerBtn");
+  const backToWorkerBtn = $("backToWorkerBtn");
+  const empPillBackBtn = $("empPillBackBtn");
+
+  function showEmployerView() {
+    submittedOnce = true;
+    update(true);
+    const d = readInputs();
+    const res = validate(d);
+    if (res.ok) {
+      if (workerView) workerView.hidden = true;
+      if (employerView) employerView.hidden = false;
+      window.scrollTo(0, 0);
+    } else {
+      const firstInvalid = form.querySelector("input.invalid");
+      if (firstInvalid) {
+        firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+        firstInvalid.focus({ preventScroll: true });
       } else {
-        const firstInvalid = form.querySelector("input.invalid");
-        if (firstInvalid) {
-          firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
-          firstInvalid.focus({ preventScroll: true });
-        } else {
-          $("formError")?.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
+        $("formError")?.scrollIntoView({ behavior: "smooth", block: "center" });
       }
-    });
+    }
   }
+
+  function showWorkerView() {
+    if (employerView) employerView.hidden = true;
+    if (workerView) workerView.hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  toEmployerBtn?.addEventListener("click", showEmployerView);
+  backToWorkerBtn?.addEventListener("click", showWorkerView);
+  empPillBackBtn?.addEventListener("click", showWorkerView);
 
   /* ------------------------------- PWA ------------------------------------ */
   if ("serviceWorker" in navigator) {
@@ -606,7 +619,15 @@
   const isStandalone = () =>
     standaloneQueries.some((mq) => mq.matches) ||
     window.navigator.standalone === true ||
-    document.referrer.startsWith("android-app://");
+    document.referrer.includes("android-app://");
+
+  const isPwaInstalledFlag = () => {
+    try { return localStorage.getItem("pwa_installed") === "true"; } catch { return false; }
+  };
+  const setPwaInstalledFlag = () => {
+    try { localStorage.setItem("pwa_installed", "true"); } catch {}
+  };
+  const shouldHideInstallBtn = () => isStandalone() || isPwaInstalledFlag();
 
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -614,22 +635,28 @@
   const hideInstallBtn = () => {
     if (!installBtn) return;
     installBtn.hidden = true;
-    installBtn.style.display = "none";
+    installBtn.setAttribute("hidden", "");
+    installBtn.style.setProperty("display", "none", "important");
   };
 
   const showInstallBtn = () => {
-    if (!installBtn || isStandalone()) return;
+    if (!installBtn || shouldHideInstallBtn()) {
+      hideInstallBtn();
+      return;
+    }
     installBtn.hidden = false;
-    installBtn.style.display = "";
+    installBtn.removeAttribute("hidden");
+    installBtn.style.removeProperty("display");
   };
 
   if (installBtn) {
-    if (isStandalone()) {
-      hideInstallBtn();
-    } else {
+    // Nascosto di default finché il browser non segnala che l'app è installabile
+    hideInstallBtn();
+
+    if (!shouldHideInstallBtn()) {
       // PC (Chrome/Edge) e Android
       window.addEventListener("beforeinstallprompt", (e) => {
-        if (isStandalone()) {
+        if (shouldHideInstallBtn()) {
           hideInstallBtn();
           return;
         }
@@ -650,7 +677,10 @@
           deferredPrompt.prompt();
           try {
             const choice = await deferredPrompt.userChoice;
-            if (choice.outcome === "accepted") hideInstallBtn();
+            if (choice.outcome === "accepted") {
+              setPwaInstalledFlag();
+              hideInstallBtn();
+            }
           } catch {}
           deferredPrompt = null;
         } else if (isIOS && iosModal) {
@@ -660,13 +690,17 @@
     }
 
     window.addEventListener("appinstalled", () => {
+      setPwaInstalledFlag();
       hideInstallBtn();
       deferredPrompt = null;
     });
 
     standaloneQueries.forEach((mq) => {
       const onChange = (e) => {
-        if (e.matches) hideInstallBtn();
+        if (e.matches) {
+          setPwaInstalledFlag();
+          hideInstallBtn();
+        }
       };
       if (typeof mq.addEventListener === "function") mq.addEventListener("change", onChange);
       else if (typeof mq.addListener === "function") mq.addListener(onChange);

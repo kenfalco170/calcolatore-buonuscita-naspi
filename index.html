@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div id="workerView">
   <header class="hero">
     <div class="container">
       <div class="hero-top">
@@ -363,19 +364,23 @@
         </div>
       </div>
     </section>
-
-    <div class="perspective-cta">
-      <button type="button" class="perspective-btn" id="perspectiveBtn">
-        <span>Cambio prospettiva</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a1 1 0 0 1 1 1v11.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V5a1 1 0 0 1 1-1Z"/></svg>
-      </button>
-    </div>
   </main>
 
-  <!-- ============ PROSPETTIVA DATORE DI LAVORO ============ -->
-  <section id="employerSection" class="employer" aria-labelledby="emp-title" hidden>
+  <div class="container perspective-switch">
+    <button type="button" class="perspective-pill" id="toEmployerBtn">Cambio prospettiva</button>
+  </div>
+  </div><!-- /#workerView -->
+
+  <!-- ============ PROSPETTIVA DATORE DI LAVORO (VISTA 2) ============ -->
+  <div id="employerView" hidden>
+  <section id="employerSection" class="employer" aria-labelledby="emp-title">
     <div class="container">
-      <div class="employer-divider" aria-hidden="true"><span>Cambio prospettiva</span></div>
+      <div class="emp-topbar">
+        <button type="button" class="emp-back-btn" id="backToWorkerBtn">← Torna al calcolo lavoratore</button>
+      </div>
+      <div class="employer-divider">
+        <button type="button" class="perspective-pill" id="empPillBackBtn" title="Torna al calcolo lavoratore">Cambio prospettiva</button>
+      </div>
       <div class="employer-head">
         <span class="emp-kicker">Lato azienda</span>
         <h2 id="emp-title">Quanto costi al datore di lavoro: restare fino alla pensione vs incentivo all'esodo</h2>
@@ -481,6 +486,7 @@
       </p>
     </div>
   </footer>
+  </div><!-- /#employerView -->
 
   <!-- Modale istruzioni installazione iOS (Safari) -->
   <div id="iosInstallModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="iosModalTitle" hidden>

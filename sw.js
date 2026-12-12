@@ -1,6 +1,6 @@
 /* Service Worker — Calcolatore Convenienza Buonuscita & NASpI
    Permette l'installazione PWA e il funzionamento 100% offline. */
-const CACHE_NAME = "buonuscita-pwa-v3";
+const CACHE_NAME = "buonuscita-pwa-v4";
 const ASSETS = [
   "./",
   "./index.html",
