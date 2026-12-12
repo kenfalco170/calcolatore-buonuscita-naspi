@@ -726,6 +726,7 @@
       version: "v0.8.1 Beta",
       date: "12/12/2026",
       changes: [
+        "Aggiornato il footer su due righe con dicitura di copyright (© anno dinamico CalcoloBuonuscita.it • Versione 0.8.1 Beta) e nota simulativa.",
         "Integrato il tag di monitoraggio Google (GTM-NJCC78FT) nell'intestazione HTML della pagina.",
         "Aggiornata la cache del Service Worker per distribuire immediatamente l'aggiornamento."
       ]
@@ -795,6 +796,11 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !optionsModal.hidden) closeOptionsModal();
     });
+  }
+
+  const currentYearEl = $("current-year");
+  if (currentYearEl) {
+    currentYearEl.textContent = String(new Date().getFullYear());
   }
 
   // Espone le funzioni di calcolo per eventuali verifiche da console (nessun dato persistito)

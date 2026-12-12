@@ -5,8 +5,9 @@ Tutte le modifiche rilevanti dell'applicazione sono documentate in questo file.
 ## [v0.8.1 Beta] — 12/12/2026
 
 ### Aggiunto
+- **Copyright nel footer con anno dinamico**: aggiornato il footer su due righe centrate con `© <anno corrente> CalcoloBuonuscita.it • Versione 0.8.1 Beta` (aggiornato automaticamente tramite JavaScript) e la nota sul carattere simulativo dei calcoli.
 - **Tag di monitoraggio Google (`GTM-NJCC78FT`)**: integrato lo snippet Google subito dopo l'apertura del tag `<head>` in `index.html`.
-- **Cache Service Worker**: aggiornato `CACHE_NAME` a `buonuscita-pwa-v6`.
+- **Cache Service Worker**: aggiornato `CACHE_NAME` a `buonuscita-pwa-v7`.
 
 ## [v0.8.0 Beta] — 12/12/2026
 
