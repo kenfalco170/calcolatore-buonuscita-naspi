@@ -562,6 +562,30 @@
     fields.stipendio.focus({ preventScroll: true });
   });
 
+  const perspectiveBtn = $("perspectiveBtn");
+  if (perspectiveBtn) {
+    perspectiveBtn.addEventListener("click", () => {
+      submittedOnce = true;
+      update(true);
+      const d = readInputs();
+      const res = validate(d);
+      if (res.ok) {
+        const emp = $("employerSection");
+        if (emp) {
+          emp.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      } else {
+        const firstInvalid = form.querySelector("input.invalid");
+        if (firstInvalid) {
+          firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+          firstInvalid.focus({ preventScroll: true });
+        } else {
+          $("formError")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    });
+  }
+
   /* ------------------------------- PWA ------------------------------------ */
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
@@ -574,41 +598,78 @@
   const iosModal = $("iosInstallModal");
   let deferredPrompt = null;
 
-  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const standaloneQueries = [
+    window.matchMedia("(display-mode: standalone)"),
+    window.matchMedia("(display-mode: fullscreen)"),
+    window.matchMedia("(display-mode: minimal-ui)")
+  ];
+  const isStandalone = () =>
+    standaloneQueries.some((mq) => mq.matches) ||
+    window.navigator.standalone === true ||
+    document.referrer.startsWith("android-app://");
+
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-  if (installBtn && !isStandalone) {
-    // PC (Chrome/Edge) e Android
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      installBtnLabel.textContent = "Installa App";
-      installBtn.hidden = false;
-    });
+  const hideInstallBtn = () => {
+    if (!installBtn) return;
+    installBtn.hidden = true;
+    installBtn.style.display = "none";
+  };
 
-    // iOS Safari (non emette beforeinstallprompt)
-    if (isIOS) {
-      installBtnLabel.textContent = "Installa su iOS";
-      installBtn.hidden = false;
+  const showInstallBtn = () => {
+    if (!installBtn || isStandalone()) return;
+    installBtn.hidden = false;
+    installBtn.style.display = "";
+  };
+
+  if (installBtn) {
+    if (isStandalone()) {
+      hideInstallBtn();
+    } else {
+      // PC (Chrome/Edge) e Android
+      window.addEventListener("beforeinstallprompt", (e) => {
+        if (isStandalone()) {
+          hideInstallBtn();
+          return;
+        }
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtnLabel.textContent = "Installa App";
+        showInstallBtn();
+      });
+
+      // iOS Safari (non emette beforeinstallprompt)
+      if (isIOS) {
+        installBtnLabel.textContent = "Installa su iOS";
+        showInstallBtn();
+      }
+
+      installBtn.addEventListener("click", async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          try {
+            const choice = await deferredPrompt.userChoice;
+            if (choice.outcome === "accepted") hideInstallBtn();
+          } catch {}
+          deferredPrompt = null;
+        } else if (isIOS && iosModal) {
+          iosModal.hidden = false;
+        }
+      });
     }
 
-    installBtn.addEventListener("click", async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        try {
-          const choice = await deferredPrompt.userChoice;
-          if (choice.outcome === "accepted") installBtn.hidden = true;
-        } catch {}
-        deferredPrompt = null;
-      } else if (isIOS && iosModal) {
-        iosModal.hidden = false;
-      }
+    window.addEventListener("appinstalled", () => {
+      hideInstallBtn();
+      deferredPrompt = null;
     });
 
-    window.addEventListener("appinstalled", () => {
-      installBtn.hidden = true;
-      deferredPrompt = null;
+    standaloneQueries.forEach((mq) => {
+      const onChange = (e) => {
+        if (e.matches) hideInstallBtn();
+      };
+      if (typeof mq.addEventListener === "function") mq.addEventListener("change", onChange);
+      else if (typeof mq.addListener === "function") mq.addListener(onChange);
     });
   }
 

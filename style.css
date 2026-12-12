@@ -58,6 +58,10 @@ svg { fill: currentColor; }
   backdrop-filter: blur(4px);
 }
 .badge-anon svg { width: 20px; height: 20px; color: #4ade80; flex: none; }
+.install-btn[hidden] { display: none !important; }
+@media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui) {
+  .install-btn { display: none !important; }
+}
 .install-btn {
   display: inline-flex; align-items: center; gap: 8px;
   background: rgba(255, 255, 255, .14);
@@ -382,6 +386,49 @@ footer { margin-top: 32px; margin-bottom: 40px; }
 .verdict.is-blue .light { opacity: .25; }
 .delta.even { background: var(--brand-soft); color: var(--brand); }
 .threshold.focus { border: 2px solid #c4d4ff; background: linear-gradient(135deg, #f5f8ff, #fff); }
+
+/* ---------- CAMBIO PROSPETTIVA CTA ---------- */
+.perspective-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+.perspective-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8b5cf6, #ec4899);
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  font-size: .92rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(139, 92, 246, .38);
+  transition: transform .12s, box-shadow .18s, filter .18s;
+}
+.perspective-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(139, 92, 246, .48);
+  filter: brightness(1.05);
+}
+.perspective-btn:active {
+  transform: translateY(1px);
+}
+.perspective-btn:focus-visible {
+  outline: 3px solid rgba(139, 92, 246, .5);
+  outline-offset: 3px;
+}
+.perspective-btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
 
 /* ---------- EMPLOYER SECTION ---------- */
 .employer {
