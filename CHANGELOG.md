@@ -2,6 +2,12 @@
 
 Tutte le modifiche rilevanti dell'applicazione sono documentate in questo file.
 
+## [v0.9.2 Beta] — 13/12/2026
+
+### Modificato
+- **Indirizzo email di contatto**: aggiornato in `info@calcolobuonuscita.it` nel riquadro **Contatti e Suggerimenti** (link `mailto:` e pulsante **Copia email**).
+- **Cache Service Worker**: aggiornato `CACHE_NAME` a `buonuscita-pwa-v11`.
+
 ## [v0.9.1 Beta] — 13/12/2026
 
 ### Modificato

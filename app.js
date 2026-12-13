@@ -722,8 +722,15 @@
   }
 
   /* ------------------------- OPZIONI & CHANGELOG -------------------------- */
-  const APP_VERSION = "0.9.1 Beta";
+  const APP_VERSION = "0.9.2 Beta";
   const APP_CHANGELOG = [
+    {
+      version: "v0.9.2 Beta",
+      date: "13/12/2026",
+      changes: [
+        "Aggiornato l'indirizzo email di contatto e supporto in info@calcolobuonuscita.it (link mailto e funzione Copia email)."
+      ]
+    },
     {
       version: "v0.9.1 Beta",
       date: "13/12/2026",
@@ -737,7 +744,7 @@
       date: "13/12/2026",
       changes: [
         "Trasformata la sezione \"Opzioni\" da popup modale a pagina dedicata a schermo intero con pulsante \"← Torna al calcolatore\" e navigazione fluida senza perdita dei dati inseriti.",
-        "Organizzata la pagina Opzioni in tre riquadri distinti: Changelog, Contatti e Suggerimenti (con email cliccabile info@calcolopensione.it e pulsante \"Copia email\") e Supporta il progetto (con pulsanti PayPal \"Pagami un caffè\" e \"Dona quello che vuoi\").",
+        "Organizzata la pagina Opzioni in tre riquadri distinti: Changelog, Contatti e Suggerimenti (con email cliccabile info@calcolobuonuscita.it e pulsante \"Copia email\") e Supporta il progetto (con pulsanti PayPal \"Pagami un caffè\" e \"Dona quello che vuoi\").",
         "Aggiornata la cache del Service Worker per distribuire immediatamente la nuova versione."
       ]
     },
@@ -832,7 +839,7 @@
   const copyEmailLabel = $("copyEmailLabel");
   if (copyEmailBtn) {
     let copyTimer = null;
-    const emailAddress = "info@calcolopensione.it";
+    const emailAddress = "info@calcolobuonuscita.it";
     const showCopiedState = () => {
       copyEmailBtn.classList.add("copied");
       if (copyEmailLabel) copyEmailLabel.textContent = "Email copiata!";
