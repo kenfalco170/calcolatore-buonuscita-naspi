@@ -443,7 +443,8 @@ footer { margin-top: 32px; margin-bottom: 40px; }
 
 /* ---------- EMPLOYER SECTION ---------- */
 #workerView[hidden],
-#employerView[hidden] { display: none !important; }
+#employerView[hidden],
+#optionsView[hidden] { display: none !important; }
 .employer {
   margin-top: 0;
   padding: calc(20px + env(safe-area-inset-top, 0px)) 0 44px;
@@ -642,52 +643,68 @@ footer { margin-top: 32px; margin-bottom: 40px; }
   font-weight: 700;
 }
 
-/* ---------- MODALE OPZIONI & CHANGELOG ---------- */
-.options-modal-card {
-  width: min(560px, 100%);
-  max-height: 86vh;
-  display: flex;
-  flex-direction: column;
-}
-.options-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+/* ---------- PAGINA OPZIONI DEDICATA ---------- */
+.options-hero {
+  padding-bottom: 84px;
 }
 .version-pill {
   display: inline-block;
-  padding: 3px 10px;
+  padding: 5px 12px;
   border-radius: 999px;
   background: var(--brand-soft);
   color: var(--brand);
-  font-size: .76rem;
+  font-size: .78rem;
   font-weight: 700;
   letter-spacing: .02em;
 }
-.options-modal-body {
-  overflow-y: auto;
-  padding-right: 4px;
-  flex: 1 1 auto;
+.options-hero-version {
+  background: rgba(122, 162, 255, .2);
+  border: 1px solid rgba(122, 162, 255, .45);
+  color: #dbe7ff;
+}
+.options-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: -56px;
+  margin-bottom: 36px;
+}
+.options-layout .card + .card {
+  margin-top: 0;
 }
 .options-beta-box {
-  background: #f5f7fb;
+  background: #ffffff;
   border: 1px solid var(--line);
-  border-left: 3px solid var(--brand);
-  border-radius: 10px;
-  padding: 10px 12px;
-  font-size: .84rem;
+  border-left: 4px solid var(--brand);
+  border-radius: 14px;
+  padding: 13px 16px;
+  font-size: .88rem;
   color: var(--ink-2);
-  line-height: 1.45;
-  margin-bottom: 18px;
+  line-height: 1.5;
+  box-shadow: var(--shadow);
 }
 .options-beta-box strong {
   color: var(--ink);
 }
-.changelog-section h3 {
-  font-size: 1rem;
-  color: var(--ink);
-  margin: 0 0 12px;
+.options-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+.support-tag {
+  background: #fdf2f8;
+  color: #be185d;
+}
+.options-card-desc {
+  margin: 0 0 16px;
+  color: var(--ink-2);
+  font-size: .95rem;
+  line-height: 1.55;
 }
 .changelog-list {
   display: flex;
@@ -697,7 +714,7 @@ footer { margin-top: 32px; margin-bottom: 40px; }
 .changelog-entry {
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 12px 14px;
+  padding: 14px 16px;
   background: #fbfcfe;
 }
 .changelog-entry-head {
@@ -710,11 +727,11 @@ footer { margin-top: 32px; margin-bottom: 40px; }
 }
 .changelog-version {
   font-weight: 800;
-  font-size: .92rem;
+  font-size: .95rem;
   color: var(--brand);
 }
 .changelog-date {
-  font-size: .78rem;
+  font-size: .8rem;
   color: var(--muted);
   font-weight: 600;
 }
@@ -722,11 +739,111 @@ footer { margin-top: 32px; margin-bottom: 40px; }
   margin: 0;
   padding-left: 18px;
   color: var(--ink-2);
-  font-size: .86rem;
-  line-height: 1.45;
+  font-size: .9rem;
+  line-height: 1.5;
 }
 .changelog-entry li + li {
-  margin-top: 5px;
+  margin-top: 6px;
+}
+
+/* Contatti */
+.contact-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: #f9fbff;
+}
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 1.02rem;
+  text-decoration: none;
+  word-break: break-all;
+}
+.contact-email:hover {
+  text-decoration: underline;
+}
+.contact-email svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.copy-email-btn {
+  padding: 9px 14px;
+  font-size: .88rem;
+  background: #fff;
+  border-color: var(--line);
+  color: var(--ink);
+}
+.copy-email-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+.copy-email-btn.copied {
+  border-color: var(--green);
+  color: #127a39;
+  background: #f2fcf5;
+}
+
+/* Supporta il progetto (Donazioni) */
+.support-card {
+  margin-top: 8px !important;
+  border-color: #f3d5e5;
+  background: linear-gradient(180deg, #ffffff 0%, #fffafd 100%);
+}
+.donate-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 560px) {
+  .donate-actions {
+    grid-template-columns: 1fr;
+  }
+  .contact-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .copy-email-btn {
+    width: 100%;
+  }
+}
+.donate-btn {
+  text-decoration: none;
+  padding: 14px 20px;
+  font-size: .98rem;
+  border-radius: 14px;
+}
+.donate-emoji {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.donate-coffee {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(217, 119, 6, .28);
+}
+.donate-coffee:hover {
+  box-shadow: 0 8px 24px rgba(217, 119, 6, .38);
+  filter: brightness(1.04);
+}
+.donate-free {
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(236, 72, 153, .28);
+}
+.donate-free:hover {
+  box-shadow: 0 8px 24px rgba(236, 72, 153, .38);
+  filter: brightness(1.04);
 }
 
 footer { padding-bottom: env(safe-area-inset-bottom, 0px); }

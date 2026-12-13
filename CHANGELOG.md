@@ -2,6 +2,16 @@
 
 Tutte le modifiche rilevanti dell'applicazione sono documentate in questo file.
 
+## [v0.9.0 Beta] — 13/12/2026
+
+### Modificato
+- **Pagina "Opzioni" dedicata a schermo intero**: convertito il precedente popup modale in una vista dedicata (`#optionsView`) con pulsante `← Torna al calcolatore` in alto e rientro automatico sulla vista precedente (Lato Lavoratore o Lato Azienda) senza perdere i dati inseriti nei campi di calcolo.
+- **Organizzazione in tre riquadri distinti**:
+  - **Changelog**: riquadro dedicato con cronologia ordinata delle versioni (dalla più recente alla meno recente).
+  - **Contatti e Suggerimenti**: riquadro per segnalazioni e feedback con email cliccabile `info@calcolopensione.it` (`mailto:`) e pulsante **Copia email**.
+  - **Supporta il progetto**: riquadro posizionato in basso con i pulsanti affiancati `☕ Pagami un caffè` (`paypal.me/urpagech/1EUR`) e `❤️ Dona quello che vuoi` (`paypal.me/urpagech`).
+- **Cache Service Worker**: aggiornato `CACHE_NAME` a `buonuscita-pwa-v8`.
+
 ## [v0.8.1 Beta] — 12/12/2026
 
 ### Aggiunto

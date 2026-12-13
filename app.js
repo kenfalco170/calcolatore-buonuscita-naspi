@@ -720,8 +720,17 @@
   }
 
   /* ------------------------- OPZIONI & CHANGELOG -------------------------- */
-  const APP_VERSION = "0.8.1 Beta";
+  const APP_VERSION = "0.9.0 Beta";
   const APP_CHANGELOG = [
+    {
+      version: "v0.9.0 Beta",
+      date: "13/12/2026",
+      changes: [
+        "Trasformata la sezione \"Opzioni\" da popup modale a pagina dedicata a schermo intero con pulsante \"← Torna al calcolatore\" e navigazione fluida senza perdita dei dati inseriti.",
+        "Organizzata la pagina Opzioni in tre riquadri distinti: Changelog, Contatti e Suggerimenti (con email cliccabile info@calcolopensione.it e pulsante \"Copia email\") e Supporta il progetto (con pulsanti PayPal \"Pagami un caffè\" e \"Dona quello che vuoi\").",
+        "Aggiornata la cache del Service Worker per distribuire immediatamente la nuova versione."
+      ]
+    },
     {
       version: "v0.8.1 Beta",
       date: "12/12/2026",
@@ -759,8 +768,9 @@
     }
   ];
 
-  const optionsModal = $("optionsModal");
+  const optionsView = $("optionsView");
   const changelogList = $("changelogList");
+  let lastCalcView = "worker";
 
   function renderChangelog() {
     if (!changelogList) return;
@@ -776,25 +786,74 @@
     }).join("");
   }
 
-  if (optionsModal) {
+  if (optionsView) {
     renderChangelog();
-    const openOptionsModal = () => {
-      optionsModal.hidden = false;
-      $("optionsModalClose")?.focus({ preventScroll: true });
-    };
-    const closeOptionsModal = () => {
-      optionsModal.hidden = true;
+
+    const openOptionsView = (fromView) => {
+      lastCalcView = fromView || (employerView && !employerView.hidden ? "employer" : "worker");
+      if (workerView) workerView.hidden = true;
+      if (employerView) employerView.hidden = true;
+      optionsView.hidden = false;
+      window.scrollTo(0, 0);
+      $("backFromOptionsBtn")?.focus({ preventScroll: true });
     };
 
-    $("optionsBtnWorker")?.addEventListener("click", openOptionsModal);
-    $("optionsBtnEmployer")?.addEventListener("click", openOptionsModal);
-    $("optionsModalClose")?.addEventListener("click", closeOptionsModal);
-    $("optionsModalOk")?.addEventListener("click", closeOptionsModal);
-    optionsModal.addEventListener("click", (e) => {
-      if (e.target === optionsModal) closeOptionsModal();
-    });
+    const closeOptionsView = () => {
+      optionsView.hidden = true;
+      if (lastCalcView === "employer" && employerView) {
+        employerView.hidden = false;
+        if (workerView) workerView.hidden = true;
+      } else {
+        if (workerView) workerView.hidden = false;
+        if (employerView) employerView.hidden = true;
+      }
+      window.scrollTo(0, 0);
+    };
+
+    $("optionsBtnWorker")?.addEventListener("click", () => openOptionsView("worker"));
+    $("optionsBtnEmployer")?.addEventListener("click", () => openOptionsView("employer"));
+    $("backFromOptionsBtn")?.addEventListener("click", closeOptionsView);
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !optionsModal.hidden) closeOptionsModal();
+      if (e.key === "Escape" && !optionsView.hidden) closeOptionsView();
+    });
+  }
+
+  const copyEmailBtn = $("copyEmailBtn");
+  const copyEmailLabel = $("copyEmailLabel");
+  if (copyEmailBtn) {
+    let copyTimer = null;
+    const emailAddress = "info@calcolopensione.it";
+    const showCopiedState = () => {
+      copyEmailBtn.classList.add("copied");
+      if (copyEmailLabel) copyEmailLabel.textContent = "Email copiata!";
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copyEmailBtn.classList.remove("copied");
+        if (copyEmailLabel) copyEmailLabel.textContent = "Copia email";
+      }, 2200);
+    };
+
+    copyEmailBtn.addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(emailAddress);
+          showCopiedState();
+          return;
+        }
+      } catch {}
+      // Fallback per contesti senza Clipboard API
+      const ta = document.createElement("textarea");
+      ta.value = emailAddress;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showCopiedState();
+      } catch {}
+      document.body.removeChild(ta);
     });
   }
 

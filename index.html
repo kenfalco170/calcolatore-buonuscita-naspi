@@ -37,7 +37,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 1.4-1.42L11 13.59V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
             <span id="installBtnLabel">Installa App</span>
           </button>
-          <button type="button" class="header-btn" id="optionsBtnWorker" aria-haspopup="dialog" aria-controls="optionsModal">
+          <button type="button" class="header-btn" id="optionsBtnWorker" aria-controls="optionsView">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94a7.43 7.43 0 0 0 .05-.94 7.43 7.43 0 0 0-.05-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.28 7.28 0 0 0-1.63-.94l-.36-2.54a.49.49 0 0 0-.49-.42h-3.84a.49.49 0 0 0-.49.42l-.36 2.54c-.58.23-1.12.54-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.43 7.43 0 0 0-.05.94c0 .32.02.63.05.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96c.5.4 1.05.72 1.63.94l.36 2.54c.04.24.25.42.49.42h3.84c.24 0 .45-.18.49-.42l.36-2.54c.58-.23 1.12-.54 1.63-.94l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2Z"/></svg>
             <span>Opzioni</span>
           </button>
@@ -389,7 +389,7 @@
     <div class="container">
       <div class="emp-topbar">
         <button type="button" class="emp-back-btn" id="backToWorkerBtn">← Torna al calcolo lavoratore</button>
-        <button type="button" class="emp-back-btn emp-options-btn" id="optionsBtnEmployer" aria-haspopup="dialog" aria-controls="optionsModal">
+        <button type="button" class="emp-back-btn emp-options-btn" id="optionsBtnEmployer" aria-controls="optionsView">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94a7.43 7.43 0 0 0 .05-.94 7.43 7.43 0 0 0-.05-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.28 7.28 0 0 0-1.63-.94l-.36-2.54a.49.49 0 0 0-.49-.42h-3.84a.49.49 0 0 0-.49.42l-.36 2.54c-.58.23-1.12.54-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.43 7.43 0 0 0-.05.94c0 .32.02.63.05.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96c.5.4 1.05.72 1.63.94l.36 2.54c.04.24.25.42.49.42h3.84c.24 0 .45-.18.49-.42l.36-2.54c.58-.23 1.12-.54 1.63-.94l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2Z"/></svg>
           <span>Opzioni</span>
         </button>
@@ -504,37 +504,84 @@
   </footer>
   </div><!-- /#employerView -->
 
+  <!-- ============ PAGINA OPZIONI (VISTA DEDICATA) ============ -->
+  <div id="optionsView" hidden>
+    <header class="hero options-hero">
+      <div class="container">
+        <div class="hero-top">
+          <button type="button" class="header-btn" id="backFromOptionsBtn">← Torna al calcolatore</button>
+          <span class="version-pill options-hero-version" id="appVersionBadge">v0.9.0 Beta</span>
+        </div>
+        <h1>Opzioni &amp; <span class="accent">Informazioni</span></h1>
+        <p class="subtitle">Cronologia degli aggiornamenti, contatti per segnalazioni e supporto al progetto.</p>
+      </div>
+    </header>
+
+    <main class="container options-layout">
+      <div class="options-beta-box" role="note">
+        <strong>Versione 0.9.0 Beta</strong> — I calcoli e le stime hanno scopo puramente simulativo e indicativo; non sostituiscono una consulenza fiscale, previdenziale o del lavoro.
+      </div>
+
+      <!-- Riquadro 1: Changelog -->
+      <section class="card options-card" aria-labelledby="changelogTitle">
+        <div class="card-head">
+          <h2 id="changelogTitle">Changelog</h2>
+          <span class="options-tag">Cronologia versioni</span>
+        </div>
+        <div id="changelogList" class="changelog-list"></div>
+      </section>
+
+      <!-- Riquadro 2: Contatti e Suggerimenti -->
+      <section class="card options-card" aria-labelledby="contactsTitle">
+        <div class="card-head">
+          <h2 id="contactsTitle">Contatti e Suggerimenti</h2>
+          <span class="options-tag">Supporto</span>
+        </div>
+        <p class="options-card-desc">
+          Hai riscontrato un bug, un errore nei calcoli o hai un'idea per migliorare il calcolatore? Scrivici: ogni segnalazione o suggerimento ci aiuta a rendere lo strumento sempre più preciso e utile.
+        </p>
+        <div class="contact-box">
+          <a href="mailto:info@calcolopensione.it" class="contact-email" id="contactEmailLink">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v.2l8 5 8-5V7H4Zm16 10V9.55l-7.47 4.67a1 1 0 0 1-1.06 0L4 9.55V17h16Z"/></svg>
+            <span>info@calcolopensione.it</span>
+          </a>
+          <button type="button" class="btn copy-email-btn" id="copyEmailBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H6a2 2 0 0 0-2 2v12h2V3h10V1Zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16h-9V7h9v14Z"/></svg>
+            <span id="copyEmailLabel">Copia email</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Riquadro 3: Supporta il progetto (Donazioni) -->
+      <section class="card options-card support-card" aria-labelledby="supportTitle">
+        <div class="card-head">
+          <h2 id="supportTitle">Supporta il progetto</h2>
+          <span class="options-tag support-tag">Donazioni</span>
+        </div>
+        <p class="options-card-desc">
+          Se ti è piaciuto e ti è utile il mio lavoro, pagami un caffè oppure donami quello che vuoi:
+        </p>
+        <div class="donate-actions">
+          <a href="https://paypal.me/urpagech/1EUR" target="_blank" rel="noopener noreferrer" class="btn donate-btn donate-coffee">
+            <span class="donate-emoji" aria-hidden="true">☕</span>
+            <span>Pagami un caffè</span>
+          </a>
+          <a href="https://paypal.me/urpagech" target="_blank" rel="noopener noreferrer" class="btn donate-btn donate-free">
+            <span class="donate-emoji" aria-hidden="true">❤️</span>
+            <span>Dona quello che vuoi</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div><!-- /#optionsView -->
+
   <div class="container app-beta-footer" role="contentinfo">
     <p class="beta-note beta-copyright">
-      &copy; <span id="current-year">2026</span> CalcoloBuonuscita.it &bull; <strong>Versione 0.8.1 Beta</strong>
+      &copy; <span id="current-year">2026</span> CalcoloBuonuscita.it &bull; <strong>Versione 0.9.0 Beta</strong>
     </p>
     <p class="beta-note">
       I calcoli e le stime hanno scopo puramente simulativo e indicativo; non sostituiscono una consulenza fiscale, previdenziale o del lavoro.
     </p>
-  </div>
-
-  <!-- Modale Opzioni & Changelog -->
-  <div id="optionsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="optionsModalTitle" hidden>
-    <div class="modal-card options-modal-card">
-      <div class="modal-head">
-        <div class="options-title-wrap">
-          <h2 id="optionsModalTitle">Opzioni</h2>
-          <span class="version-pill" id="appVersionBadge">v0.8.1 Beta</span>
-        </div>
-        <button type="button" class="modal-close" id="optionsModalClose" aria-label="Chiudi">&times;</button>
-      </div>
-      <div class="options-modal-body">
-        <div class="options-beta-box" role="note">
-          <strong>Versione 0.8.1 Beta</strong> — I calcoli e le stime hanno scopo puramente simulativo e indicativo; non sostituiscono una consulenza fiscale, previdenziale o del lavoro.
-        </div>
-
-        <section class="changelog-section" aria-labelledby="changelogTitle">
-          <h3 id="changelogTitle">Changelog</h3>
-          <div id="changelogList" class="changelog-list"></div>
-        </section>
-      </div>
-      <button type="button" class="btn primary modal-ok" id="optionsModalOk">Chiudi</button>
-    </div>
   </div>
 
   <!-- Modale istruzioni installazione iOS (Safari) -->
