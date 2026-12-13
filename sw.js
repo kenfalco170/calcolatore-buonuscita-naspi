@@ -1,11 +1,11 @@
 /* Service Worker — Calcolatore Convenienza Buonuscita & NASpI
    Permette l'installazione PWA e il funzionamento 100% offline. */
-const CACHE_NAME = "buonuscita-pwa-v9";
+const CACHE_NAME = "buonuscita-pwa-v10";
 const ASSETS = [
   "./",
   "./index.html",
-  "./style.css",
-  "./app.js",
+  "./style.css?v=0.9.1",
+  "./app.js?v=0.9.1",
   "./manifest.webmanifest",
   "./icons/icon.svg",
   "./icons/icon-192.png",
@@ -34,16 +34,23 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first per le pagine HTML (così gli aggiornamenti arrivano subito), fallback su cache offline
-  if (req.mode === "navigate" || req.destination === "document") {
+  // Network-first per HTML, CSS e JS (così gli aggiornamenti arrivano subito), fallback su cache offline
+  if (
+    req.mode === "navigate" ||
+    req.destination === "document" ||
+    req.destination === "style" ||
+    req.destination === "script"
+  ) {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+          }
           return res;
         })
-        .catch(() => caches.match("./index.html"))
+        .catch(() => caches.match(req).then((m) => m || (req.mode === "navigate" ? caches.match("./index.html") : undefined)))
     );
     return;
   }
