@@ -720,8 +720,16 @@
   }
 
   /* ------------------------- OPZIONI & CHANGELOG -------------------------- */
-  const APP_VERSION = "0.9.0 Beta";
+  const APP_VERSION = "0.9.1 Beta";
   const APP_CHANGELOG = [
+    {
+      version: "v0.9.1 Beta",
+      date: "13/12/2026",
+      changes: [
+        "Estesa la sfumatura azzurro/blu del banner superiore come sfondo continuo dell'intera pagina principale e della pagina Opzioni, migliorando il contrasto del footer e lasciando invariata la vista viola/lilla \"LATO AZIENDA\".",
+        "Riordinati i riquadri nella pagina Opzioni spostando il blocco Changelog in fondo alla pagina, dopo Contatti e Suggerimenti e Supporta il progetto (Donazioni)."
+      ]
+    },
     {
       version: "v0.9.0 Beta",
       date: "13/12/2026",

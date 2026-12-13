@@ -25,7 +25,12 @@ body {
   margin: 0;
   font-family: var(--font);
   color: var(--ink);
-  background: var(--bg);
+  background:
+    radial-gradient(1200px 400px at 10% -10%, rgba(31, 94, 255, .35), transparent 60%),
+    radial-gradient(900px 400px at 100% 0%, rgba(11, 181, 164, .30), transparent 60%),
+    linear-gradient(180deg, #0c1a35 0%, #13264a 100%);
+  background-repeat: no-repeat;
+  min-height: 100vh;
   line-height: 1.5;
   font-size: 16px;
 }
@@ -36,10 +41,7 @@ svg { fill: currentColor; }
 
 /* ---------- HERO ---------- */
 .hero {
-  background:
-    radial-gradient(1200px 400px at 10% -10%, rgba(31, 94, 255, .35), transparent 60%),
-    radial-gradient(900px 400px at 100% 0%, rgba(11, 181, 164, .30), transparent 60%),
-    linear-gradient(180deg, #0c1a35 0%, #13264a 100%);
+  background: transparent;
   color: #fff;
   padding: calc(24px + env(safe-area-inset-top, 0px)) 0 92px;
 }
@@ -626,20 +628,20 @@ footer { margin-top: 32px; margin-bottom: 40px; }
   margin-top: 8px;
   margin-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
   padding-top: 14px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgba(255, 255, 255, .18);
   text-align: center;
 }
 .beta-note {
   margin: 0;
   font-size: .82rem;
-  color: var(--ink-2);
+  color: #c4d0e6;
   line-height: 1.5;
 }
 .beta-copyright {
   margin-bottom: 4px;
 }
 .beta-note strong {
-  color: var(--ink);
+  color: #ffffff;
   font-weight: 700;
 }
 
@@ -796,7 +798,6 @@ footer { margin-top: 32px; margin-bottom: 40px; }
 
 /* Supporta il progetto (Donazioni) */
 .support-card {
-  margin-top: 8px !important;
   border-color: #f3d5e5;
   background: linear-gradient(180deg, #ffffff 0%, #fffafd 100%);
 }

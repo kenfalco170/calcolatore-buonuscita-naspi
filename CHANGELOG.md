@@ -2,6 +2,13 @@
 
 Tutte le modifiche rilevanti dell'applicazione sono documentate in questo file.
 
+## [v0.9.1 Beta] — 13/12/2026
+
+### Modificato
+- **Sfondo continuo azzurro/blu sfumato**: esteso il gradiente azzurro/blu del banner superiore a tutta la pagina principale e alla pagina Opzioni (lasciando inalterato lo sfondo viola/lilla della vista "LATO AZIENDA" e tutti i riquadri interni), con contrasto del footer ottimizzato sullo sfondo scuro.
+- **Riordino riquadri nella pagina Opzioni**: spostato il riquadro **Changelog** in ultima posizione in fondo alla pagina, dopo **Contatti e Suggerimenti** e **Supporta il progetto (Donazioni)**.
+- **Cache Service Worker**: aggiornato `CACHE_NAME` a `buonuscita-pwa-v9`.
+
 ## [v0.9.0 Beta] — 13/12/2026
 
 ### Modificato
